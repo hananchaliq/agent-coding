@@ -1,0 +1,52 @@
+{
+  "name": "agent-coding",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "dev:all": "concurrently \"pnpm dev\" \"pnpm exec tsx scripts/watch-skills.ts\"",
+    "sync:skills": "pnpm exec tsx scripts/watch-skills.ts --once",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@gsap/react": "^2.1.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "chokidar": "^4.0.3",
+    "clsx": "^2.1.1",
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.15.1",
+    "jszip": "^3.10.2",
+    "lenis": "^1.3.29",
+    "lucide-react": "^1.84.0",
+    "mermaid": "^12.4.0",
+    "motion": "^14.14.0",
+    "next": "16.4.6",
+    "nodemailer": "^10.6.1",
+    "openai": "^7.65.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.6.0",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^10.0.7",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

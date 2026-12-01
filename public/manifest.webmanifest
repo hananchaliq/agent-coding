@@ -1,0 +1,26 @@
+{
+  "name": "agentCoding — AI Spec & Prompt Architect",
+  "short_name": "agentCoding",
+  "description": "Rancang PRD, Schema DB, Alur Logic, Desain UI, Daftar Task, dan Master Prompt Induk dengan AI dan integrasi Agent Skills lokal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090B0E",
+  "theme_color": "#10B981",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

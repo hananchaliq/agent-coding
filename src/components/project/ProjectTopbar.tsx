@@ -1,0 +1,223 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import { motion } from 'motion/react';
+import {
+  Check,
+  FileCode2,
+  Layers,
+  Menu,
+  MessageSquare,
+  Pencil,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { cn } from '@/lib/utils';
+import type { Project, TemplateItem } from '@/types/database';
+
+interface ProjectTopbarProps {
+  project: Project;
+  template: TemplateItem | null;
+  activeSkillsCount: number;
+  activeView: 'chat' | 'artifacts';
+  artifactsCount: number;
+  onToggleSidebar: () => void;
+  onRenameProject: (title: string) => Promise<void>;
+  onDetachTemplate: () => Promise<void>;
+  onOpenSkillSelector: () => void;
+  onSwitchView: (view: 'chat' | 'artifacts') => void;
+}
+
+export function ProjectTopbar({
+  project,
+  template,
+  activeSkillsCount,
+  activeView,
+  artifactsCount,
+  onToggleSidebar,
+  onRenameProject,
+  onDetachTemplate,
+  onOpenSkillSelector,
+  onSwitchView,
+}: ProjectTopbarProps) {
+  const [editing, setEditing] = React.useState(false);
+  const [titleDraft, setTitleDraft] = React.useState(project.title);
+
+  React.useEffect(() => {
+    setTitleDraft(project.title);
+  }, [project.title]);
+
+  async function submitTitle() {
+    const trimmed = titleDraft.trim();
+    if (!trimmed || trimmed === project.title) {
+      setEditing(false);
+      setTitleDraft(project.title);
+      return;
+    }
+    await onRenameProject(trimmed);
+    setEditing(false);
+  }
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-white/8 bg-[#0A1128]/90 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5">
+        {/* Kiri: Sidebar + Brand + Judul + Badge Template */}
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/8 hover:text-white cursor-pointer shrink-0"
+            aria-label="Buka sidebar"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+
+          <Link href="/" className="shrink-0" title="Kembali ke beranda">
+            <BrandMark size="sm" />
+          </Link>
+
+          {editing ? (
+            <div className="flex items-center gap-1 min-w-0">
+              <input
+                autoFocus
+                value={titleDraft}
+                onChange={(e) => setTitleDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') submitTitle();
+                  if (e.key === 'Escape') {
+                    setEditing(false);
+                    setTitleDraft(project.title);
+                  }
+                }}
+                className="rounded-lg bg-[#111933] border border-white/20 px-2.5 py-1 text-xs sm:text-sm text-white focus:outline-none max-w-[200px]"
+              />
+              <button
+                type="button"
+                onClick={submitTitle}
+                className="p-1 text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                aria-label="Simpan judul"
+              >
+                <Check className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              className="group flex items-center gap-1.5 min-w-0 text-left cursor-pointer"
+              title="Klik untuk ubah nama proyek"
+            >
+              <span className="truncate text-xs sm:text-sm font-semibold text-white max-w-[160px] sm:max-w-[260px]">
+                {project.title}
+              </span>
+              <Pencil className="h-3 w-3 text-[#64748B] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+            </button>
+          )}
+
+          {template && (
+            <div className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#F95E1B]/12 border border-[#F95E1B]/35 px-2.5 py-1 text-[11px] text-[#FDBA74] shrink-0">
+              <Layers className="h-3 w-3 text-[#F95E1B]" />
+              <span>
+                {template.name} {template.version}
+              </span>
+              <button
+                type="button"
+                onClick={onDetachTemplate}
+                className="ml-1 inline-flex items-center gap-0.5 text-[#FDBA74] hover:text-white cursor-pointer"
+                title="Lepas template"
+              >
+                <X className="h-3 w-3" />
+                <span>Lepas template</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Kanan: Skill Aktif + Switcher Obrolan / 6 Artefak */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenSkillSelector}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111933] hover:border-[#F95E1B]/60 px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#F95E1B]" />
+            <span>Skill Aktif</span>
+            <span className="rounded-full bg-[#F95E1B]/20 px-1.5 py-0.2 text-[10px] font-bold text-[#FB923C]">
+              {activeSkillsCount}
+            </span>
+          </button>
+
+          <div className="relative inline-flex rounded-full bg-[#111933] border border-white/10 p-0.5">
+            <button
+              type="button"
+              onClick={() => onSwitchView('chat')}
+              className={cn(
+                'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
+                activeView === 'chat'
+                  ? 'text-white'
+                  : 'text-[#94A3B8] hover:text-white'
+              )}
+            >
+              {activeView === 'chat' && (
+                <motion.span
+                  layoutId="workspace-view-pill"
+                  transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
+                  className="absolute inset-0 rounded-full bg-[#151E3D] -z-10"
+                />
+              )}
+              <MessageSquare className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Obrolan</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSwitchView('artifacts')}
+              className={cn(
+                'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
+                activeView === 'artifacts'
+                  ? 'text-white'
+                  : 'text-[#94A3B8] hover:text-white'
+              )}
+            >
+              {activeView === 'artifacts' && (
+                <motion.span
+                  layoutId="workspace-view-pill"
+                  transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
+                  className="absolute inset-0 rounded-full bg-[#F95E1B] -z-10"
+                />
+              )}
+              <FileCode2 className="h-3.5 w-3.5" />
+              <span>6 Artefak</span>
+              {artifactsCount > 0 && (
+                <span className="rounded-full bg-black/25 px-1.5 text-[10px]">
+                  {artifactsCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Template pill di mobile */}
+      {template && (
+        <div className="md:hidden px-3 pb-2 flex items-center">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F95E1B]/12 border border-[#F95E1B]/35 px-2.5 py-0.5 text-[11px] text-[#FDBA74]">
+            <Layers className="h-3 w-3 text-[#F95E1B]" />
+            <span>
+              {template.name} {template.version}
+            </span>
+            <button
+              type="button"
+              onClick={onDetachTemplate}
+              className="ml-1 inline-flex items-center gap-0.5 hover:text-white cursor-pointer"
+            >
+              <X className="h-3 w-3" />
+              <span>Lepas template</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

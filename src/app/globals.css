@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="emerald"] {
+  --bg-main: #090B0E;
+  --surface-1: #11151B;
+  --surface-2: #171D26;
+  --surface-elevated: #1D2530;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-text: #6EE7B7;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="cobalt"] {
+  --bg-main: #070B14;
+  --surface-1: #0E1526;
+  --surface-2: #151F38;
+  --surface-elevated: #1C2947;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-text: #A5B4FC;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --grid-line: rgba(99, 102, 241, 0.05);
+}
+
+html[data-theme="ivory"] {
+  --bg-main: #F7F5F0;
+  --surface-1: #FFFFFF;
+  --surface-2: #EFECE4;
+  --surface-elevated: #E5E1D6;
+  --border-subtle: rgba(20, 23, 28, 0.10);
+  --border-strong: rgba(20, 23, 28, 0.20);
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-soft: rgba(15, 118, 110, 0.10);
+  --accent-text: #0F766E;
+  --text-primary: #14171C;
+  --text-secondary: #525B69;
+  --text-muted: #6E7785;
+  --grid-line: rgba(20, 23, 28, 0.04);
+}
+
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Pola grid arsitektural halus */
+.bg-architect-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom scrollbar halus */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* Adaptasi warna tema untuk komponen turunan */
+html[data-theme="ivory"] .bg-\[\#0A1128\],
+html[data-theme="ivory"] .bg-\[\#0D142B\],
+html[data-theme="ivory"] .bg-\[\#0B122B\] {
+  background-color: var(--bg-main) !important;
+}
+
+html[data-theme="ivory"] .bg-\[\#111933\],
+html[data-theme="ivory"] .bg-\[\#151E3D\] {
+  background-color: var(--surface-1) !important;
+}
+
+html[data-theme="ivory"] .text-white {
+  color: var(--text-primary) !important;
+}
+
+html[data-theme="ivory"] .text-\[\#E2E8F0\],
+html[data-theme="ivory"] .text-\[\#CBD5E1\] {
+  color: var(--text-secondary) !important;
+}
+
+html[data-theme="ivory"] .border-white\/10,
+html[data-theme="ivory"] .border-white\/12,
+html[data-theme="ivory"] .border-white\/8,
+html[data-theme="ivory"] .border-white\/6 {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Override aksen primer lama agar konsisten mengikuti tema aktif */
+.bg-\[\#F95E1B\] {
+  background-color: var(--accent) !important;
+}
+.hover\:bg-\[\#EA580C\]:hover {
+  background-color: var(--accent-hover) !important;
+}
+.text-\[\#F95E1B\] {
+  color: var(--accent) !important;
+}
+.text-\[\#FDBA74\] {
+  color: var(--accent-text) !important;
+}
+.border-\[\#F95E1B\] {
+  border-color: var(--accent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Prose styling untuk konten Markdown */
+.prose-agent {
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+.prose-agent h1,
+.prose-agent h2,
+.prose-agent h3,
+.prose-agent h4 {
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-top: 1.4em;
+  margin-bottom: 0.55em;
+  line-height: 1.3;
+}
+
+.prose-agent h1 { font-size: 1.45rem; }
+.prose-agent h2 { font-size: 1.2rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem; }
+.prose-agent h3 { font-size: 1.05rem; }
+
+.prose-agent p {
+  margin-top: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-agent ul,
+.prose-agent ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+}
+
+.prose-agent ul { list-style-type: disc; }
+.prose-agent ol { list-style-type: decimal; }
+.prose-agent li { margin-bottom: 0.3rem; }
+
+.prose-agent code:not(pre code) {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.84em;
+}
+
+.prose-agent blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0.75rem 0;
+}
