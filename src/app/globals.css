@@ -15,7 +15,7 @@ html[data-theme="emerald"] {
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
-  --grid-line: rgba(255, 255, 255, 0.03);
+  --grid-line: rgba(16, 185, 129, 0.045);
 }
 
 html[data-theme="cobalt"] {
@@ -32,7 +32,7 @@ html[data-theme="cobalt"] {
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
-  --grid-line: rgba(99, 102, 241, 0.05);
+  --grid-line: rgba(99, 102, 241, 0.055);
 }
 
 html[data-theme="ivory"] {
@@ -49,7 +49,7 @@ html[data-theme="ivory"] {
   --text-primary: #14171C;
   --text-secondary: #525B69;
   --text-muted: #6E7785;
-  --grid-line: rgba(20, 23, 28, 0.04);
+  --grid-line: rgba(20, 23, 28, 0.045);
 }
 
 @theme inline {
@@ -98,16 +98,58 @@ body {
   background: rgba(148, 163, 184, 0.48);
 }
 
-/* Adaptasi warna tema untuk komponen turunan */
-html[data-theme="ivory"] .bg-\[\#0A1128\],
-html[data-theme="ivory"] .bg-\[\#0D142B\],
-html[data-theme="ivory"] .bg-\[\#0B122B\] {
+/* Global theme token mapping untuk semua halaman & komponen */
+.bg-\[\#0A1128\],
+.bg-\[\#0D142B\],
+.bg-\[\#0B122B\],
+.bg-\[\#0A1128\]\/85,
+.bg-\[\#0A1128\]\/90,
+.bg-\[\#0D142B\]\/80,
+.bg-\[\#0D142B\]\/70 {
   background-color: var(--bg-main) !important;
 }
 
-html[data-theme="ivory"] .bg-\[\#111933\],
-html[data-theme="ivory"] .bg-\[\#151E3D\] {
+.bg-\[\#111933\],
+.bg-\[\#111933\]\/95,
+.bg-\[\#111933\]\/70,
+.bg-\[\#111933\]\/60 {
   background-color: var(--surface-1) !important;
+}
+
+.bg-\[\#151E3D\],
+.bg-\[\#151E3D\]\/90,
+.bg-\[\#1A1726\]\/90,
+.hover\:bg-\[\#151E3D\]:hover,
+.hover\:bg-\[\#1C274F\]:hover {
+  background-color: var(--surface-2) !important;
+}
+
+.bg-\[\#F95E1B\] {
+  background-color: var(--accent) !important;
+}
+.hover\:bg-\[\#EA580C\]:hover {
+  background-color: var(--accent-hover) !important;
+}
+.bg-\[\#F95E1B\]\/15,
+.bg-\[\#F95E1B\]\/18,
+.bg-\[\#F95E1B\]\/12,
+.bg-\[\#F95E1B\]\/10,
+.bg-\[\#F95E1B\]\/20 {
+  background-color: var(--accent-soft) !important;
+}
+.text-\[\#F95E1B\],
+.text-\[\#FB923C\] {
+  color: var(--accent) !important;
+}
+.text-\[\#FDBA74\] {
+  color: var(--accent-text) !important;
+}
+.border-\[\#F95E1B\],
+.border-\[\#F95E1B\]\/35,
+.border-\[\#F95E1B\]\/40,
+.border-\[\#F95E1B\]\/55,
+.focus\:border-\[\#F95E1B\]:focus {
+  border-color: var(--accent) !important;
 }
 
 html[data-theme="ivory"] .text-white {
@@ -115,32 +157,17 @@ html[data-theme="ivory"] .text-white {
 }
 
 html[data-theme="ivory"] .text-\[\#E2E8F0\],
-html[data-theme="ivory"] .text-\[\#CBD5E1\] {
+html[data-theme="ivory"] .text-\[\#CBD5E1\],
+html[data-theme="ivory"] .text-\[\#94A3B8\] {
   color: var(--text-secondary) !important;
 }
 
 html[data-theme="ivory"] .border-white\/10,
 html[data-theme="ivory"] .border-white\/12,
+html[data-theme="ivory"] .border-white\/15,
 html[data-theme="ivory"] .border-white\/8,
 html[data-theme="ivory"] .border-white\/6 {
   border-color: var(--border-subtle) !important;
-}
-
-/* Override aksen primer lama agar konsisten mengikuti tema aktif */
-.bg-\[\#F95E1B\] {
-  background-color: var(--accent) !important;
-}
-.hover\:bg-\[\#EA580C\]:hover {
-  background-color: var(--accent-hover) !important;
-}
-.text-\[\#F95E1B\] {
-  color: var(--accent) !important;
-}
-.text-\[\#FDBA74\] {
-  color: var(--accent-text) !important;
-}
-.border-\[\#F95E1B\] {
-  border-color: var(--accent) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
