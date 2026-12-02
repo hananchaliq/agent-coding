@@ -134,15 +134,15 @@ export function ProjectTopbar({
           )}
 
           {template && (
-            <div className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#F95E1B]/12 border border-[#F95E1B]/35 px-2.5 py-1 text-[11px] text-[#FDBA74] shrink-0">
-              <Layers className="h-3 w-3 text-[#F95E1B]" />
+            <div className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-2-soft)] border border-[var(--accent-2)]/35 px-2.5 py-1 text-[11px] text-[var(--accent-2-text)] shrink-0">
+              <Layers className="h-3 w-3 text-[var(--accent-2)]" />
               <span>
                 {template.name} {template.version}
               </span>
               <button
                 type="button"
                 onClick={onDetachTemplate}
-                className="ml-1 inline-flex items-center gap-0.5 text-[#FDBA74] hover:text-white cursor-pointer"
+                className="ml-1 inline-flex items-center gap-0.5 text-[var(--accent-2-text)] hover:text-[var(--text-primary)] cursor-pointer"
                 title="Lepas template"
               >
                 <X className="h-3 w-3" />
@@ -194,10 +194,15 @@ export function ProjectTopbar({
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-2)]'
                     )}
                   >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: opt.swatch }}
-                    />
+                    <span className="inline-flex items-center -space-x-1">
+                      {opt.swatches.map((hex) => (
+                        <span
+                          key={hex}
+                          className="h-2.5 w-2.5 rounded-full border border-[var(--surface-1)]"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </span>
                     {opt.label}
                   </button>
                 ))}
@@ -208,31 +213,31 @@ export function ProjectTopbar({
           <button
             type="button"
             onClick={onOpenSkillSelector}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111933] hover:border-[var(--accent-2)] px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-3)]/35 bg-[var(--accent-3-soft)] hover:border-[var(--accent-3)] px-3 py-1.5 text-xs font-medium text-[var(--accent-3-text)] transition-colors cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5 text-[var(--accent-3)]" />
             <span className="hidden sm:inline">Skill Aktif</span>
-            <span className="rounded-full bg-[var(--accent-3-soft)] px-1.5 py-0.2 text-[10px] font-bold text-[var(--accent-3)]">
+            <span className="rounded-full bg-[var(--accent-3)]/25 px-1.5 py-0.2 text-[10px] font-bold text-[var(--accent-3-text)]">
               {activeSkillsCount}
             </span>
           </button>
 
-          <div className="relative inline-flex rounded-full bg-[#111933] border border-white/10 p-0.5">
+          <div className="relative inline-flex rounded-full bg-[var(--surface-1)] border border-[var(--border-subtle)] p-0.5">
             <button
               type="button"
               onClick={() => onSwitchView('chat')}
               className={cn(
                 'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
                 activeView === 'chat'
-                  ? 'text-white'
-                  : 'text-[#94A3B8] hover:text-white'
+                  ? 'text-white btn-on-accent'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               )}
             >
               {activeView === 'chat' && (
                 <motion.span
                   layoutId="workspace-view-pill"
                   transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
-                  className="absolute inset-0 rounded-full bg-[#151E3D] -z-10"
+                  className="absolute inset-0 rounded-full bg-[var(--accent-2)] -z-10"
                 />
               )}
               <MessageSquare className="h-3.5 w-3.5" />

@@ -6,41 +6,47 @@ html[data-theme="emerald"] {
   --surface-1: #11161D;
   --surface-2: #18202A;
   --surface-elevated: #1F2937;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  /* 3 Primary Brand Colors: Emerald (Primary/CTA), Cyan (Secondary/Nav), Violet (Tertiary/AI) */
   --accent: #10B981;
   --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-soft: rgba(16, 185, 129, 0.15);
   --accent-text: #6EE7B7;
-  --accent-2: #38BDF8;
-  --accent-2-soft: rgba(56, 189, 248, 0.14);
-  --accent-3: #F59E0B;
-  --accent-3-soft: rgba(245, 158, 11, 0.14);
-  --accent-4: #A78BFA;
-  --accent-4-soft: rgba(167, 139, 250, 0.14);
+  --accent-2: #06B6D4;
+  --accent-2-soft: rgba(6, 182, 212, 0.15);
+  --accent-2-text: #67E8F9;
+  --accent-3: #8B5CF6;
+  --accent-3-soft: rgba(139, 92, 246, 0.16);
+  --accent-3-text: #C4B5FD;
+  --accent-4: #F59E0B;
+  --accent-4-soft: rgba(245, 158, 11, 0.15);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
-  --grid-line: rgba(16, 185, 129, 0.045);
+  --grid-line: rgba(6, 182, 212, 0.045);
 }
 
 html[data-theme="cobalt"] {
-  --bg-main: #070B14;
-  --surface-1: #0E1526;
-  --surface-2: #151F38;
-  --surface-elevated: #1C2947;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg-main: #0B1120;
+  --surface-1: #131B2E;
+  --surface-2: #1B2640;
+  --surface-elevated: #243252;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  /* 3 Primary Brand Colors: Indigo (Primary/CTA), Teal (Secondary/Nav), Amber (Tertiary/AI) */
   --accent: #6366F1;
   --accent-hover: #4F46E5;
   --accent-soft: rgba(99, 102, 241, 0.16);
   --accent-text: #A5B4FC;
-  --accent-2: #2DD4BF;
-  --accent-2-soft: rgba(45, 212, 191, 0.14);
-  --accent-3: #FB7185;
-  --accent-3-soft: rgba(251, 113, 133, 0.14);
-  --accent-4: #FBBF24;
-  --accent-4-soft: rgba(251, 191, 36, 0.14);
+  --accent-2: #14B8A6;
+  --accent-2-soft: rgba(20, 184, 166, 0.16);
+  --accent-2-text: #5EEAD4;
+  --accent-3: #F59E0B;
+  --accent-3-soft: rgba(245, 158, 11, 0.16);
+  --accent-3-text: #FCD34D;
+  --accent-4: #EC4899;
+  --accent-4-soft: rgba(236, 72, 153, 0.16);
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
@@ -48,26 +54,29 @@ html[data-theme="cobalt"] {
 }
 
 html[data-theme="ivory"] {
-  --bg-main: #F7F5F0;
+  --bg-main: #F8FAFC;
   --surface-1: #FFFFFF;
-  --surface-2: #ECE8DF;
-  --surface-elevated: #E2DDD1;
-  --border-subtle: rgba(20, 23, 28, 0.10);
-  --border-strong: rgba(20, 23, 28, 0.20);
-  --accent: #0F766E;
-  --accent-hover: #115E59;
-  --accent-soft: rgba(15, 118, 110, 0.10);
+  --surface-2: #F1F5F9;
+  --surface-elevated: #E2E8F0;
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  /* 3 Primary Brand Colors: Teal (Primary/CTA), Cobalt Blue (Secondary/Nav), Violet (Tertiary/AI) */
+  --accent: #0D9488;
+  --accent-hover: #0F766E;
+  --accent-soft: rgba(13, 148, 136, 0.12);
   --accent-text: #0F766E;
   --accent-2: #2563EB;
-  --accent-2-soft: rgba(37, 99, 235, 0.10);
-  --accent-3: #D97706;
-  --accent-3-soft: rgba(217, 119, 6, 0.12);
-  --accent-4: #7C3AED;
-  --accent-4-soft: rgba(124, 58, 237, 0.10);
-  --text-primary: #14171C;
-  --text-secondary: #4B5563;
-  --text-muted: #6B7280;
-  --grid-line: rgba(20, 23, 28, 0.045);
+  --accent-2-soft: rgba(37, 99, 235, 0.11);
+  --accent-2-text: #1D4ED8;
+  --accent-3: #7C3AED;
+  --accent-3-soft: rgba(124, 58, 237, 0.11);
+  --accent-3-text: #6D28D9;
+  --accent-4: #D97706;
+  --accent-4-soft: rgba(217, 119, 6, 0.12);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --grid-line: rgba(37, 99, 235, 0.045);
 }
 
 @theme inline {
@@ -172,6 +181,14 @@ body {
 
 html[data-theme="ivory"] .text-white {
   color: var(--text-primary) !important;
+}
+
+html[data-theme="ivory"] .bg-\[\#F95E1B\].text-white,
+html[data-theme="ivory"] .bg-\[var\(--accent\)\].text-white,
+html[data-theme="ivory"] .bg-\[var\(--accent-2\)\].text-white,
+html[data-theme="ivory"] .bg-\[var\(--accent-3\)\].text-white,
+html[data-theme="ivory"] .btn-on-accent {
+  color: #FFFFFF !important;
 }
 
 html[data-theme="ivory"] .text-\[\#E2E8F0\],

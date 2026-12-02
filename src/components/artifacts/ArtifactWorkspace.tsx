@@ -34,7 +34,7 @@ const TABS: {
   type: ArtifactType;
   label: string;
   fileName: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   accentColor: string;
 }[] = [
   { type: 'prd', label: 'PRD', fileName: '01-PRD.md', icon: FileText, accentColor: 'var(--accent)' },
@@ -50,14 +50,14 @@ const TABS: {
     label: 'Alur Logic',
     fileName: '03-ALUR-LOGIC.md',
     icon: GitBranch,
-    accentColor: 'var(--accent-4)',
+    accentColor: 'var(--accent-3)',
   },
   {
     type: 'ui_design',
     label: 'Desain UI',
     fileName: '04-DESAIN-UI.md',
     icon: Palette,
-    accentColor: 'var(--accent-3)',
+    accentColor: 'var(--accent)',
   },
   {
     type: 'tasks',
@@ -71,7 +71,7 @@ const TABS: {
     label: 'Master Prompt Induk',
     fileName: '06-MASTER-PROMPT-INDUK.md',
     icon: Terminal,
-    accentColor: 'var(--accent)',
+    accentColor: 'var(--accent-3)',
   },
 ];
 
@@ -200,13 +200,14 @@ export function ArtifactWorkspace({
                 key={tab.type}
                 type="button"
                 onClick={() => setActiveTab(tab.type)}
+                style={active ? { borderColor: tab.accentColor } : undefined}
                 className={cn(
                   'relative z-10 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer border',
                   active
-                    ? 'border-[#F95E1B] text-white'
+                    ? 'text-white btn-on-accent'
                     : hasContent
-                    ? 'bg-[#111933] border-white/10 text-[#E2E8F0] hover:border-white/25'
-                    : 'bg-transparent border-white/6 text-[#64748B] hover:text-[#94A3B8]'
+                    ? 'bg-[var(--surface-1)] border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                    : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )}
               >
                 {active && (
@@ -217,7 +218,10 @@ export function ArtifactWorkspace({
                     className="absolute inset-0 rounded-xl -z-10"
                   />
                 )}
-                <Icon className="h-3.5 w-3.5" />
+                <Icon
+                  className="h-3.5 w-3.5"
+                  style={!active ? { color: tab.accentColor } : undefined}
+                />
                 {tab.label}
               </button>
             );
@@ -227,9 +231,9 @@ export function ArtifactWorkspace({
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={`/api/projects/${projectId}/export`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#111933] hover:bg-[#151E3D] px-3 py-1.5 text-xs font-medium text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent-2)]/35 bg-[var(--accent-2-soft)] hover:opacity-90 px-3 py-1.5 text-xs font-medium text-[var(--accent-2-text)] transition-opacity"
           >
-            <Archive className="h-3.5 w-3.5 text-[#F95E1B]" />
+            <Archive className="h-3.5 w-3.5 text-[var(--accent-2)]" />
             Export All (.zip)
           </a>
         </div>
@@ -339,13 +343,15 @@ export function ArtifactWorkspace({
             className="mx-auto max-w-4xl"
           >
           {!currentArtifact ? (
-            <div className="rounded-2xl bg-[#111933] border border-white/10 p-8 text-center space-y-4">
-              <Sparkles className="h-8 w-8 text-[#F95E1B] mx-auto" />
+            <div className="rounded-2xl bg-[var(--surface-1)] border border-[var(--border-subtle)] p-8 text-center space-y-4 shadow-xl">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--accent-3)]/35 bg-[var(--accent-3-soft)]">
+                <Sparkles className="h-6 w-6 text-[var(--accent-3)]" />
+              </div>
               <div>
-                <h3 className="text-base font-bold text-white">
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   {currentTabMeta.label} belum disusun
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
+                <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
                   Klik tombol di bawah untuk menyusun seluruh 6 artefak atau
                   khusus tab ini menggunakan AI.
                 </p>
@@ -365,7 +371,7 @@ export function ArtifactWorkspace({
                   size="sm"
                   disabled={generating}
                   onClick={() => onRegenerateOne(activeTab)}
-                  className="rounded-full"
+                  className="rounded-full border-[var(--accent-2)]/40 bg-[var(--accent-2-soft)] text-[var(--accent-2-text)] hover:opacity-90"
                 >
                   Buat {currentTabMeta.label} Saja
                 </Button>

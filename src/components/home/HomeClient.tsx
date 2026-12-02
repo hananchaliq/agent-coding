@@ -64,10 +64,10 @@ interface SpeechRecognitionInstance {
 const BLUEPRINT_ITEMS = [
   { id: 'prd', num: '01', title: 'PRD & Prioritas', desc: 'Problem statement, persona, user story, P0/P1/P2', icon: FileText, color: 'var(--accent)' },
   { id: 'db', num: '02', title: 'Schema DB + ERD', desc: 'SQL migrasi PostgreSQL, RLS policy & diagram ERD', icon: Database, color: 'var(--accent-2)' },
-  { id: 'logic', num: '03', title: 'Alur Logic & API', desc: 'Flowchart sistem & kontrak endpoint tervalidasi Zod', icon: GitBranch, color: 'var(--accent-4)' },
-  { id: 'ui', num: '04', title: 'Desain UI & Tokens', desc: 'Sitemap, hierarki komponen & layout kartu mobile', icon: Palette, color: 'var(--accent-3)' },
+  { id: 'logic', num: '03', title: 'Alur Logic & API', desc: 'Flowchart sistem & kontrak endpoint tervalidasi Zod', icon: GitBranch, color: 'var(--accent-3)' },
+  { id: 'ui', num: '04', title: 'Desain UI & Tokens', desc: 'Sitemap, hierarki komponen & layout kartu mobile', icon: Palette, color: 'var(--accent)' },
   { id: 'tasks', num: '05', title: 'Daftar Task', desc: 'Checklist fase Setup hingga Deploy tersimpan di DB', icon: CheckSquare, color: 'var(--accent-2)' },
-  { id: 'prompt', num: '06', title: 'Master Prompt Induk', desc: 'Siap eksekusi + injeksi skill lokal .agents', icon: Terminal, color: 'var(--accent)' },
+  { id: 'prompt', num: '06', title: 'Master Prompt Induk', desc: 'Siap eksekusi + injeksi skill lokal .agents', icon: Terminal, color: 'var(--accent-3)' },
 ];
 
 const QUICK_IDEAS = [
@@ -300,9 +300,9 @@ export function HomeClient({
                 <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3 py-1 text-xs text-[var(--text-secondary)]">
                   <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
                   <span>{stats.totalProjects} Proyek</span>
-                  <span>&bull;</span>
+                  <span className="h-2 w-2 rounded-full bg-[var(--accent-2)]" />
                   <span>{stats.totalPrd} PRD</span>
-                  <span>&bull;</span>
+                  <span className="h-2 w-2 rounded-full bg-[var(--accent-3)]" />
                   <span>{stats.totalSkills} Skill Lokal</span>
                 </div>
 
@@ -359,7 +359,7 @@ export function HomeClient({
                         <motion.span
                           layoutId="home-mode-pill"
                           transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
-                          className="absolute inset-0 rounded-lg bg-[var(--accent)] -z-10"
+                          className="absolute inset-0 rounded-lg bg-[var(--accent-3)] -z-10"
                         />
                       )}
                       <Palette className="h-3.5 w-3.5" />
@@ -370,9 +370,9 @@ export function HomeClient({
                   <button
                     type="button"
                     onClick={() => setTemplateModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-2)] hover:border-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--accent-2)]/35 bg-[var(--accent-2-soft)] hover:border-[var(--accent-2)] px-3 py-1.5 text-xs font-medium text-[var(--accent-2-text)] transition-colors cursor-pointer"
                   >
-                    <Layers className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <Layers className="h-3.5 w-3.5 text-[var(--accent-2)]" />
                     {selectedTemplate ? selectedTemplate.name : 'Pilih Template'}
                   </button>
                 </div>

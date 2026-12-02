@@ -8,11 +8,28 @@ export const THEME_OPTIONS: Array<{
   id: AppTheme;
   label: string;
   swatch: string;
+  swatches: [string, string, string];
   isLight?: boolean;
 }> = [
-  { id: 'emerald', label: 'Obsidian Emerald', swatch: '#10B981' },
-  { id: 'cobalt', label: 'Midnight Cobalt', swatch: '#6366F1' },
-  { id: 'ivory', label: 'Warm Ivory', swatch: '#0F766E', isLight: true },
+  {
+    id: 'emerald',
+    label: 'Triad Emerald',
+    swatch: '#10B981',
+    swatches: ['#10B981', '#06B6D4', '#8B5CF6'],
+  },
+  {
+    id: 'cobalt',
+    label: 'Cyber Cobalt',
+    swatch: '#6366F1',
+    swatches: ['#6366F1', '#14B8A6', '#F59E0B'],
+  },
+  {
+    id: 'ivory',
+    label: 'Studio Ivory',
+    swatch: '#0D9488',
+    swatches: ['#0D9488', '#2563EB', '#7C3AED'],
+    isLight: true,
+  },
 ];
 
 interface ThemeContextValue {

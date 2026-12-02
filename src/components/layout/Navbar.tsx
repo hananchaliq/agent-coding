@@ -110,9 +110,9 @@ export function Navbar({
     .toUpperCase();
 
   const navLinks = [
-    { href: '/templates', label: 'Templates', icon: LayoutGrid },
-    { href: '/skills', label: `Skills (${stats.totalSkills})`, icon: Sparkles },
-    { href: '/sync', label: 'Sync Agent', icon: GitBranch },
+    { href: '/templates', label: 'Templates', icon: LayoutGrid, activeBg: 'bg-[var(--accent-2)]' },
+    { href: '/skills', label: `Skills (${stats.totalSkills})`, icon: Sparkles, activeBg: 'bg-[var(--accent-3)]' },
+    { href: '/sync', label: 'Sync Agent', icon: GitBranch, activeBg: 'bg-[var(--accent)]' },
   ];
 
   return (
@@ -155,7 +155,7 @@ export function Navbar({
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors',
                   active
-                    ? 'bg-[var(--accent)] text-white'
+                    ? `${item.activeBg} text-white btn-on-accent`
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-2)]'
                 )}
               >
@@ -225,10 +225,15 @@ export function Navbar({
                     )}
                   >
                     <span className="flex items-center gap-2">
-                      <span
-                        className="h-3 w-3 rounded-full border border-white/20"
-                        style={{ backgroundColor: opt.swatch }}
-                      />
+                      <span className="inline-flex items-center -space-x-1">
+                        {opt.swatches.map((hex) => (
+                          <span
+                            key={hex}
+                            className="h-2.5 w-2.5 rounded-full border border-[var(--surface-1)]"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </span>
                       {opt.label}
                     </span>
                     {theme === opt.id && (
