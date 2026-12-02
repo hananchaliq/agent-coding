@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,7 +13,12 @@ export function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+
   React.useEffect(() => {
+    // Nonaktifkan Lenis pada workspace h-screen agar scroll mousepad/trackpad di panel obrolan & artefak berjalan native 100%
+    if (pathname.startsWith('/project/')) return;
+
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -23,8 +29,24 @@ export function SmoothScrollProvider({
     const lenis = new Lenis({
       lerp: 0.09,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1,
       anchors: true,
+      prevent: (node) => {
+        let el: HTMLElement | null = node as HTMLElement;
+        while (el && el !== document.body) {
+          if (el.hasAttribute('data-lenis-prevent')) return true;
+          const style = window.getComputedStyle(el);
+          const overflowY = style.overflowY;
+          if (
+            (overflowY === 'auto' || overflowY === 'scroll') &&
+            el.scrollHeight > el.clientHeight
+          ) {
+            return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      },
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -40,7 +62,7 @@ export function SmoothScrollProvider({
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

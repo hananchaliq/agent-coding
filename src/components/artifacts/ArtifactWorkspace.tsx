@@ -35,37 +35,43 @@ const TABS: {
   label: string;
   fileName: string;
   icon: React.ComponentType<{ className?: string }>;
+  accentColor: string;
 }[] = [
-  { type: 'prd', label: 'PRD', fileName: '01-PRD.md', icon: FileText },
+  { type: 'prd', label: 'PRD', fileName: '01-PRD.md', icon: FileText, accentColor: 'var(--accent)' },
   {
     type: 'db_schema',
     label: 'Schema DB',
     fileName: '02-SCHEMA-DB.md',
     icon: Database,
+    accentColor: 'var(--accent-2)',
   },
   {
     type: 'logic_flow',
     label: 'Alur Logic',
     fileName: '03-ALUR-LOGIC.md',
     icon: GitBranch,
+    accentColor: 'var(--accent-4)',
   },
   {
     type: 'ui_design',
     label: 'Desain UI',
     fileName: '04-DESAIN-UI.md',
     icon: Palette,
+    accentColor: 'var(--accent-3)',
   },
   {
     type: 'tasks',
     label: 'Daftar Task',
     fileName: '05-DAFTAR-TASK.md',
     icon: CheckSquare,
+    accentColor: 'var(--accent-2)',
   },
   {
     type: 'master_prompt',
     label: 'Master Prompt Induk',
     fileName: '06-MASTER-PROMPT-INDUK.md',
     icon: Terminal,
+    accentColor: 'var(--accent)',
   },
 ];
 
@@ -207,7 +213,8 @@ export function ArtifactWorkspace({
                   <motion.span
                     layoutId="artifact-active-tab"
                     transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
-                    className="absolute inset-0 rounded-xl bg-[#F95E1B] -z-10"
+                    style={{ backgroundColor: tab.accentColor }}
+                    className="absolute inset-0 rounded-xl -z-10"
                   />
                 )}
                 <Icon className="h-3.5 w-3.5" />
@@ -321,7 +328,7 @@ export function ArtifactWorkspace({
       )}
 
       {/* Konten Tab */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

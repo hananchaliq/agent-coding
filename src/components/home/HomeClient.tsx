@@ -62,12 +62,12 @@ interface SpeechRecognitionInstance {
 }
 
 const BLUEPRINT_ITEMS = [
-  { id: 'prd', num: '01', title: 'PRD & Prioritas', desc: 'Problem statement, persona, user story, P0/P1/P2', icon: FileText },
-  { id: 'db', num: '02', title: 'Schema DB + ERD', desc: 'SQL migrasi PostgreSQL, RLS policy & diagram ERD', icon: Database },
-  { id: 'logic', num: '03', title: 'Alur Logic & API', desc: 'Flowchart sistem & kontrak endpoint tervalidasi Zod', icon: GitBranch },
-  { id: 'ui', num: '04', title: 'Desain UI & Tokens', desc: 'Sitemap, hierarki komponen & layout kartu mobile', icon: Palette },
-  { id: 'tasks', num: '05', title: 'Daftar Task', desc: 'Checklist fase Setup hingga Deploy tersimpan di DB', icon: CheckSquare },
-  { id: 'prompt', num: '06', title: 'Master Prompt Induk', desc: 'Siap eksekusi + injeksi skill lokal .agents', icon: Terminal },
+  { id: 'prd', num: '01', title: 'PRD & Prioritas', desc: 'Problem statement, persona, user story, P0/P1/P2', icon: FileText, color: 'var(--accent)' },
+  { id: 'db', num: '02', title: 'Schema DB + ERD', desc: 'SQL migrasi PostgreSQL, RLS policy & diagram ERD', icon: Database, color: 'var(--accent-2)' },
+  { id: 'logic', num: '03', title: 'Alur Logic & API', desc: 'Flowchart sistem & kontrak endpoint tervalidasi Zod', icon: GitBranch, color: 'var(--accent-4)' },
+  { id: 'ui', num: '04', title: 'Desain UI & Tokens', desc: 'Sitemap, hierarki komponen & layout kartu mobile', icon: Palette, color: 'var(--accent-3)' },
+  { id: 'tasks', num: '05', title: 'Daftar Task', desc: 'Checklist fase Setup hingga Deploy tersimpan di DB', icon: CheckSquare, color: 'var(--accent-2)' },
+  { id: 'prompt', num: '06', title: 'Master Prompt Induk', desc: 'Siap eksekusi + injeksi skill lokal .agents', icon: Terminal, color: 'var(--accent)' },
 ];
 
 const QUICK_IDEAS = [
@@ -543,11 +543,14 @@ export function HomeClient({
                       )}
                     >
                       <span
+                        style={{
+                          backgroundColor: active ? item.color : undefined,
+                          borderColor: active ? item.color : undefined,
+                          color: active ? '#ffffff' : item.color,
+                        }}
                         className={cn(
-                          'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border',
-                          active
-                            ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
-                            : 'bg-[var(--surface-2)] border-[var(--border-subtle)] text-[var(--accent)]'
+                          'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors',
+                          !active && 'bg-[var(--surface-2)] border-[var(--border-subtle)]'
                         )}
                       >
                         <Icon className="h-4 w-4" />

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
+
+export const maxDuration = 60;
 import { FALLBACK_TEMPLATES } from '@/lib/templates-fallback';
 import {
   encodeSSE,

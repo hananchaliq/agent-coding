@@ -253,41 +253,72 @@ export function ProjectWorkspaceClient({
   }
 
   async function handleGenerateAllArtifacts() {
+    const steps: Array<{ type: ArtifactType; label: string }> = [
+      { type: 'prd', label: '1/6 Menyusun PRD...' },
+      { type: 'db_schema', label: '2/6 Merancang Schema DB & ERD...' },
+      { type: 'logic_flow', label: '3/6 Menyusun Alur Logic & API...' },
+      { type: 'ui_design', label: '4/6 Merancang Desain UI...' },
+      { type: 'tasks', label: '5/6 Menyusun Daftar Task...' },
+      { type: 'master_prompt', label: '6/6 Menyusun Master Prompt Induk...' },
+    ];
+
     setGeneratingArtifacts(true);
-    setArtifactProgress('Menyiapkan penyusunan 6 artefak...');
-    try {
+    setActiveView('artifacts');
+    const failedSteps: string[] = [];
+
+    const runOneStep = async (type: ArtifactType) => {
       const res = await fetch(`/api/projects/${project.id}/artifacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'generate_all' }),
+        body: JSON.stringify({ action: 'regenerate_one', type }),
       });
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => null);
-        throw new Error(errJson?.error || 'Gagal menyusun artefak');
+        throw new Error(errJson?.error || `Gagal menyusun ${type}`);
       }
 
       await readSSE(res, (ev) => {
-        if (ev.type === 'progress' && typeof ev.label === 'string') {
-          setArtifactProgress(ev.label);
-        } else if (ev.type === 'artifact' && ev.artifact) {
+        if (ev.type === 'artifact' && ev.artifact) {
           const art = ev.artifact as ProjectArtifact;
           setArtifacts((prev) => {
             const rest = prev.filter((a) => a.type !== art.type);
             return [...rest, art];
           });
-        } else if (ev.type === 'done') {
-          showToast('Semua 6 artefak berhasil dibuat', 'success');
-          setActiveView('artifacts');
         } else if (ev.type === 'error' && typeof ev.message === 'string') {
-          showToast(ev.message, 'error');
+          throw new Error(ev.message);
         }
       });
-    } catch (err) {
-      showToast(
-        err instanceof Error ? err.message : 'Gagal menyusun artefak',
-        'error'
-      );
+    };
+
+    try {
+      for (const step of steps) {
+        setArtifactProgress(step.label);
+        let ok = false;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            await runOneStep(step.type);
+            ok = true;
+            break;
+          } catch {
+            if (attempt === 0) {
+              await new Promise((r) => setTimeout(r, 800));
+            }
+          }
+        }
+        if (!ok) {
+          failedSteps.push(step.type);
+        }
+      }
+
+      if (failedSteps.length === 0) {
+        showToast('Semua 6 artefak berhasil dibuat', 'success');
+      } else {
+        showToast(
+          `${6 - failedSteps.length}/6 artefak selesai. Tab gagal (${failedSteps.join(', ')}) dapat di-regenerate.`,
+          'error'
+        );
+      }
     } finally {
       setGeneratingArtifacts(false);
       setArtifactProgress('');
@@ -482,7 +513,7 @@ export function ProjectWorkspaceClient({
         {/* Konten Utama: Chat atau 6 Artefak */}
         {activeView === 'chat' ? (
           <div className="flex-1 flex flex-col min-h-0">
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
               <div className="mx-auto max-w-3xl space-y-5">
                 {messages.map((msg) => {
                   if (msg.role === 'user') {

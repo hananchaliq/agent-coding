@@ -9,11 +9,15 @@ import {
   Layers,
   Menu,
   MessageSquare,
+  Moon,
+  Palette,
   Pencil,
   Sparkles,
+  Sun,
   X,
 } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
+import { THEME_OPTIONS, useTheme } from '@/components/providers/ThemeProvider';
 import { cn } from '@/lib/utils';
 import type { Project, TemplateItem } from '@/types/database';
 
@@ -42,8 +46,21 @@ export function ProjectTopbar({
   onOpenSkillSelector,
   onSwitchView,
 }: ProjectTopbarProps) {
+  const { theme, setTheme } = useTheme();
   const [editing, setEditing] = React.useState(false);
   const [titleDraft, setTitleDraft] = React.useState(project.title);
+  const [themeOpen, setThemeOpen] = React.useState(false);
+  const themeRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (themeRef.current && !themeRef.current.contains(e.target as Node)) {
+        setThemeOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, []);
 
   React.useEffect(() => {
     setTitleDraft(project.title);
@@ -135,16 +152,67 @@ export function ProjectTopbar({
           )}
         </div>
 
-        {/* Kanan: Skill Aktif + Switcher Obrolan / 6 Artefak */}
+        {/* Kanan: Light/Dark + Tema + Skill Aktif + Switcher Obrolan / 6 Artefak */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onOpenSkillSelector}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111933] hover:border-[#F95E1B]/60 px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors cursor-pointer"
+            onClick={() => setTheme(theme === 'ivory' ? 'emerald' : 'ivory')}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            aria-label={theme === 'ivory' ? 'Mode Gelap' : 'Mode Terang'}
+            title={theme === 'ivory' ? 'Mode Gelap' : 'Mode Terang'}
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#F95E1B]" />
-            <span>Skill Aktif</span>
-            <span className="rounded-full bg-[#F95E1B]/20 px-1.5 py-0.2 text-[10px] font-bold text-[#FB923C]">
+            {theme === 'ivory' ? (
+              <Moon className="h-3.5 w-3.5 text-[var(--accent-4)]" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 text-[var(--accent-3)]" />
+            )}
+          </button>
+
+          <div className="relative" ref={themeRef}>
+            <button
+              type="button"
+              onClick={() => setThemeOpen((v) => !v)}
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              title="Pilih Tema"
+            >
+              <Palette className="h-3.5 w-3.5 text-[var(--accent-2)]" />
+            </button>
+            {themeOpen && (
+              <div className="absolute right-0 mt-2 w-44 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-1.5 shadow-2xl z-50">
+                {THEME_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setTheme(opt.id);
+                      setThemeOpen(false);
+                    }}
+                    className={cn(
+                      'flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer',
+                      theme === opt.id
+                        ? 'bg-[var(--surface-2)] font-semibold text-[var(--text-primary)]'
+                        : 'text-[var(--text-secondary)] hover:bg-[var(--surface-2)]'
+                    )}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: opt.swatch }}
+                    />
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenSkillSelector}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#111933] hover:border-[var(--accent-2)] px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-3)]" />
+            <span className="hidden sm:inline">Skill Aktif</span>
+            <span className="rounded-full bg-[var(--accent-3-soft)] px-1.5 py-0.2 text-[10px] font-bold text-[var(--accent-3)]">
               {activeSkillsCount}
             </span>
           </button>

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
+
+export const maxDuration = 60;
 import { decryptSecret } from '@/lib/crypto';
 import { generateTextWithAI, resolveUserAIConfig } from '@/lib/ai/provider';
 import { SYSTEM_BASE_PROMPT } from '@/lib/ai/prompts';

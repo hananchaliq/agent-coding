@@ -10,9 +10,11 @@ import {
   LayoutGrid,
   LogOut,
   Menu,
+  Moon,
   Palette,
   Settings,
   Sparkles,
+  Sun,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { BrandMark } from '@/components/ui/BrandMark';
@@ -176,6 +178,21 @@ export function Navbar({
               Install App
             </button>
           )}
+
+          {/* Tombol Cepat Light / Dark */}
+          <button
+            type="button"
+            onClick={() => setTheme(theme === 'ivory' ? 'emerald' : 'ivory')}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            aria-label={theme === 'ivory' ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'}
+            title={theme === 'ivory' ? 'Mode Gelap' : 'Mode Terang'}
+          >
+            {theme === 'ivory' ? (
+              <Moon className="h-3.5 w-3.5 text-[var(--accent-4)]" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 text-[var(--accent-3)]" />
+            )}
+          </button>
 
           {/* Switcher Multi-Theme */}
           <div className="relative" ref={themeRef}>
