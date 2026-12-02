@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useTheme } from '@/components/providers/ThemeProvider';
 import { useToast } from '@/components/ui/Toast';
 
 interface CodeBlockProps {
@@ -10,9 +11,11 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
+  const { theme } = useTheme();
   const { showToast } = useToast();
   const [html, setHtml] = React.useState<string>('');
   const [copied, setCopied] = React.useState(false);
+  const isLight = theme === 'ivory';
 
   React.useEffect(() => {
     let active = true;
@@ -22,6 +25,7 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
       'typescript',
       'ts',
       'tsx',
+      'jsx',
       'javascript',
       'js',
       'json',
@@ -32,6 +36,9 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
       'yaml',
       'css',
       'html',
+      'python',
+      'py',
+      'prisma',
     ];
     const lang = supported.includes(normalizedLang) ? normalizedLang : 'text';
 
@@ -40,7 +47,7 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
         const { codeToHtml } = await import('shiki');
         const highlighted = await codeToHtml(code, {
           lang,
-          theme: 'github-dark',
+          theme: isLight ? 'github-light' : 'github-dark',
         });
         if (active) setHtml(highlighted);
       } catch {
@@ -51,7 +58,7 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
     return () => {
       active = false;
     };
-  }, [code, language]);
+  }, [code, language, isLight]);
 
   async function handleCopy() {
     await navigator.clipboard.writeText(code);
@@ -61,18 +68,30 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
   }
 
   return (
-    <div className="my-3.5 rounded-xl border border-white/10 bg-[#0A1128] overflow-hidden">
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/8 bg-[#111933]">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]">
+    <div
+      className={
+        isLight
+          ? 'my-3.5 rounded-xl border border-[var(--border-strong)] bg-[#F1F5F9] overflow-hidden shadow-xs'
+          : 'my-3.5 rounded-xl border border-[var(--border-subtle)] bg-[#0D1117] overflow-hidden'
+      }
+    >
+      <div
+        className={
+          isLight
+            ? 'flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-subtle)] bg-[var(--surface-1)]'
+            : 'flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-[#161B22]'
+        }
+      >
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
           {language || 'code'}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] text-[#CBD5E1] hover:bg-white/8 hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
         >
           {copied ? (
-            <Check className="h-3 w-3 text-emerald-400" />
+            <Check className="h-3 w-3 text-[var(--accent)]" />
           ) : (
             <Copy className="h-3 w-3" />
           )}
@@ -86,7 +105,13 @@ export function CodeBlock({ code, language = 'text' }: CodeBlockProps) {
           dangerouslySetInnerHTML={{ __html: html }}
         />
       ) : (
-        <pre className="overflow-x-auto p-3.5 text-xs font-mono text-[#E2E8F0]">
+        <pre
+          className={
+            isLight
+              ? 'overflow-x-auto p-3.5 text-xs font-mono text-[#0F172A]'
+              : 'overflow-x-auto p-3.5 text-xs font-mono text-[#E2E8F0]'
+          }
+        >
           <code>{code}</code>
         </pre>
       )}
