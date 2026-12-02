@@ -77,6 +77,14 @@ export async function POST(request: Request) {
 
     if (parsed.data.mode === 'rescan_local') {
       const scanned = await scanAgentsDirectory();
+      if (scanned.skills.length === 0 && scanned.indexes.length === 0) {
+        return NextResponse.json(
+          {
+            error: `Folder lokal (${scanned.rootPath}) tidak ditemukan di server ini. Jika memakai web produksi Vercel, jalankan "pnpm sync:skills" dari terminal PC Anda.`,
+          },
+          { status: 400 }
+        );
+      }
       indexes = scanned.indexes;
       skills = scanned.skills;
       activeSkillSlugs = scanned.activeSkillSlugs;
@@ -128,7 +136,8 @@ export async function POST(request: Request) {
     }
 
     // Tandai skill lokal yang sudah dihapus di folder sebagai non-aktif
-    if (Array.isArray(activeSkillSlugs)) {
+    // Jangan pernah menonaktifkan seluruh skill jika daftar aktif kosong (mencegah wipe tidak sengaja)
+    if (Array.isArray(activeSkillSlugs) && activeSkillSlugs.length > 0) {
       const activeSet = new Set(activeSkillSlugs);
       const { data: existingLocal } = await admin
         .from('agent_skills')
