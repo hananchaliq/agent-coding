@@ -71,7 +71,7 @@ export function SettingsClient({
   });
 
   const [watcherInfo, setWatcherInfo] = React.useState({
-    agentsRootPath: 'C:/Users/USER/.agents',
+    agentsRootPath: 'F:/AI-Setup',
     syncedSkillsCount: 0,
     lastSyncedAt: null as string | null,
   });

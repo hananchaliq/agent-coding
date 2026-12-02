@@ -74,7 +74,7 @@ export async function GET() {
       },
       watcher: {
         agentsRootPath:
-          process.env.AGENTS_ROOT_PATH || 'C:/Users/USER/.agents',
+          process.env.AGENTS_ROOT_PATH || 'F:/AI-Setup',
         syncedSkillsCount,
         lastSyncedAt,
       },

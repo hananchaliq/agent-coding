@@ -293,7 +293,7 @@ export function SkillsHubClient({
                   pnpm sync:skills
                 </code>{' '}
                 atau klik tombol &ldquo;Sync Sekarang&rdquo; untuk membaca{' '}
-                <code className="font-mono">C:/Users/USER/.agents</code>.
+                <code className="font-mono">F:/AI-Setup</code>.
               </p>
             </div>
           ) : (

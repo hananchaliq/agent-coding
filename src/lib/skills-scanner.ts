@@ -254,59 +254,113 @@ async function discoverSkillDirs(
   return discovered;
 }
 
+async function pathExists(targetPath: string): Promise<boolean> {
+  try {
+    await fs.access(targetPath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function resolveSkillPaths(rootPath: string): Promise<{
+  skillRoots: Array<{ dir: string; sourceCategory: string }>;
+  indexDirs: string[];
+}> {
+  const candidates: Array<{ dir: string; sourceCategory: string }> = [
+    { dir: path.join(rootPath, 'custom-skills'), sourceCategory: 'custom-skills' },
+    { dir: path.join(rootPath, '.agents', 'skills'), sourceCategory: 'ecc-skills' },
+    { dir: path.join(rootPath, 'skills'), sourceCategory: 'ecc-skills' },
+  ];
+  const indexCandidates = [
+    path.join(rootPath, '.agents', 'skills-index'),
+    path.join(rootPath, 'skills-index'),
+  ];
+
+  const skillRoots: Array<{ dir: string; sourceCategory: string }> = [];
+  for (const item of candidates) {
+    if (await pathExists(item.dir)) {
+      skillRoots.push(item);
+    }
+  }
+
+  const indexDirs: string[] = [];
+  for (const dir of indexCandidates) {
+    if (await pathExists(dir)) {
+      indexDirs.push(dir);
+    }
+  }
+
+  return { skillRoots, indexDirs };
+}
+
 export async function scanAgentsDirectory(
   rootPathInput?: string
 ): Promise<ScanAgentsResult> {
   const rootPath = (
     rootPathInput ||
     process.env.AGENTS_ROOT_PATH ||
-    'C:/Users/USER/.agents'
+    'F:/AI-Setup'
   ).replace(/\\/g, '/');
 
-  const skillsDir = path.join(rootPath, 'skills');
-  const indexDir = path.join(rootPath, 'skills-index');
+  const { skillRoots, indexDirs } = await resolveSkillPaths(rootPath);
 
-  const discoveredDirs = await discoverSkillDirs(skillsDir);
+  const discoveredDirs: Array<{
+    slug: string;
+    dir: string;
+    primaryFile: string;
+    sourceCategory: string;
+  }> = [];
+
+  for (const root of skillRoots) {
+    const found = await discoverSkillDirs(root.dir);
+    for (const item of found) {
+      discoveredDirs.push({ ...item, sourceCategory: root.sourceCategory });
+    }
+  }
+
   const discoveredSlugSet = new Set(discoveredDirs.map((d) => d.slug));
 
   // 1. Scan skills-index/*.md
   const indexes: ScannedSkillIndex[] = [];
   const slugToCategories = new Map<string, Set<string>>();
 
-  try {
-    const indexEntries = await fs.readdir(indexDir, { withFileTypes: true });
-    for (const entry of indexEntries) {
-      if (!entry.isFile() || !entry.name.toLowerCase().endsWith('.md')) continue;
-      const categorySlug = entry.name.replace(/\.md$/i, '');
-      const fullPath = path.join(indexDir, entry.name);
-      const contentMd = await fs.readFile(fullPath, 'utf8');
+  for (const indexDir of indexDirs) {
+    try {
+      const indexEntries = await fs.readdir(indexDir, { withFileTypes: true });
+      for (const entry of indexEntries) {
+        if (!entry.isFile() || !entry.name.toLowerCase().endsWith('.md')) continue;
+        const categorySlug = entry.name.replace(/\.md$/i, '');
+        const fullPath = path.join(indexDir, entry.name);
+        const contentMd = await fs.readFile(fullPath, 'utf8');
 
-      const backtickMatches = Array.from(
-        contentMd.matchAll(/`([a-z0-9][a-z0-9-_]*)`/gi)
-      ).map((m) => m[1]);
+        const backtickMatches = Array.from(
+          contentMd.matchAll(/`([a-z0-9][a-z0-9-_]*)`/gi)
+        ).map((m) => m[1]);
 
-      const mappedSet = new Set<string>();
-      for (const token of backtickMatches) {
-        if (discoveredSlugSet.has(token)) {
-          mappedSet.add(token);
-          const catSet = slugToCategories.get(token) ?? new Set<string>();
-          catSet.add(categorySlug);
-          slugToCategories.set(token, catSet);
+        const mappedSet = new Set<string>();
+        for (const token of backtickMatches) {
+          if (discoveredSlugSet.has(token)) {
+            mappedSet.add(token);
+            const catSet = slugToCategories.get(token) ?? new Set<string>();
+            catSet.add(categorySlug);
+            slugToCategories.set(token, catSet);
+          }
         }
-      }
 
-      indexes.push({
-        category_slug: categorySlug,
-        content_md: contentMd,
-        mapped_skill_slugs: Array.from(mappedSet),
-        content_hash: sha256(contentMd),
-      });
+        indexes.push({
+          category_slug: categorySlug,
+          content_md: contentMd,
+          mapped_skill_slugs: Array.from(mappedSet),
+          content_hash: sha256(contentMd),
+        });
+      }
+    } catch {
+      // Folder skills-index mungkin belum ada
     }
-  } catch {
-    // Folder skills-index mungkin belum ada
   }
 
-  // 2. Scan skills/<slug>/
+  // 2. Scan semua skill root (custom-skills & .agents/skills)
   const skills: ScannedSkill[] = [];
   const seenSlugs = new Set<string>();
 
@@ -322,9 +376,9 @@ export async function scanAgentsDirectory(
         item.slug
       );
 
-      const categories = Array.from(
-        slugToCategories.get(item.slug) ?? new Set<string>()
-      );
+      const catSet = new Set<string>(slugToCategories.get(item.slug) ?? []);
+      catSet.add(item.sourceCategory);
+      const categories = Array.from(catSet);
 
       const manifestDigest = sha256(
         `${contentMd}\n${JSON.stringify(supplementary)}\n${categories.join(',')}`

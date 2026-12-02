@@ -13,6 +13,7 @@ export const DEFAULT_GENERAL_SKILL_SLUGS = [
 ] as const;
 
 export const DEFAULT_WEB_UI_SKILL_SLUGS = [
+  'unslop',
   'ui-ux-pro-max',
   'frontend-design',
   'motion-ui',

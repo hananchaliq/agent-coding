@@ -22,7 +22,7 @@ function loadEnvLocal() {
 
 loadEnvLocal();
 
-const AGENTS_ROOT = process.env.AGENTS_ROOT_PATH || 'C:/Users/USER/.agents';
+const AGENTS_ROOT = process.env.AGENTS_ROOT_PATH || 'F:/AI-Setup';
 const SYNC_SECRET = process.env.SKILLS_SYNC_SECRET || '';
 const APP_URL = (
   process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
@@ -143,9 +143,12 @@ async function main() {
   }
 
   const watchTargets = [
+    path.join(AGENTS_ROOT, 'custom-skills'),
+    path.join(AGENTS_ROOT, '.agents', 'skills-index'),
+    path.join(AGENTS_ROOT, '.agents', 'skills'),
     path.join(AGENTS_ROOT, 'skills-index'),
     path.join(AGENTS_ROOT, 'skills'),
-  ];
+  ].filter((target) => fs.existsSync(target));
 
   let debounceTimer: NodeJS.Timeout | null = null;
   const triggerDebounced = () => {
