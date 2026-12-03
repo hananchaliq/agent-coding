@@ -6,6 +6,7 @@
     "dev": "next dev",
     "dev:all": "concurrently \"pnpm dev\" \"pnpm exec tsx scripts/watch-skills.ts\"",
     "sync:skills": "pnpm exec tsx scripts/watch-skills.ts --once",
+    "sync:skills:prod": "pnpm exec tsx scripts/watch-skills.ts --once --prod",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -24,8 +24,11 @@ loadEnvLocal();
 
 const AGENTS_ROOT = process.env.AGENTS_ROOT_PATH || 'F:/AI-Setup';
 const SYNC_SECRET = process.env.SKILLS_SYNC_SECRET || '';
+const IS_PROD_FLAG = process.argv.includes('--prod');
 const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+  IS_PROD_FLAG
+    ? 'https://agentcoding.naan.my.id'
+    : process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 ).replace(/\/$/, '');
 
 const lastIndexHashes = new Map<string, string>();
