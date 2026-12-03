@@ -27,7 +27,7 @@ export function BrandMark({
         className="h-full w-full drop-shadow-sm"
         aria-hidden="true"
       >
-        {/* Single clean squircle */}
+        {/* Single clean squircle without border */}
         <rect
           x="2"
           y="2"
@@ -35,8 +35,6 @@ export function BrandMark({
           height="60"
           rx="16"
           fill="#0E3A2B"
-          stroke="rgba(255,255,255,0.16)"
-          strokeWidth="1.5"
         />
         {/* Minimalist computer monitor frame */}
         <rect x="13" y="14" width="38" height="27" rx="5" fill="#F1F5F9" />
