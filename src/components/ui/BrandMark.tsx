@@ -27,7 +27,7 @@ export function BrandMark({
         className="h-full w-full drop-shadow-sm"
         aria-hidden="true"
       >
-        {/* Inner glass squircle matching reference icon */}
+        {/* Inner glass squircle matching reference style */}
         <rect
           x="3"
           y="3"
@@ -38,20 +38,27 @@ export function BrandMark({
           stroke="rgba(255,255,255,0.18)"
           strokeWidth="1.5"
         />
-        {/* Spec & Code blueprint card */}
-        <rect x="16" y="15" width="32" height="34" rx="5" fill="#F1F5F9" />
-        {/* Emerald left spine */}
-        <path
-          d="M16 20C16 17.2386 18.2386 15 21 15H23V49H21C18.2386 49 16 46.7614 16 44V20Z"
+        {/* Minimalist computer monitor frame */}
+        <rect x="13" y="14" width="38" height="27" rx="5" fill="#F1F5F9" />
+        <rect x="16" y="17" width="32" height="21" rx="3" fill="#0B3527" />
+        {/* Monitor stand */}
+        <rect x="29" y="41" width="6" height="5" fill="#CBD5E1" />
+        <rect x="23" y="46" width="18" height="3.5" rx="1.75" fill="#F1F5F9" />
+
+        {/* Layered 3D Hexagon inside screen */}
+        {/* Back/bottom layer */}
+        <polygon
+          points="32,21 41,25.5 41,33.5 32,38 23,33.5 23,25.5"
           fill="#059669"
         />
-        {/* Emerald bookmark ribbon */}
-        <path d="M38 15H44V26L41 23.5L38 26V15Z" fill="#10B981" />
-        {/* Primary dark emerald spec bar */}
-        <rect x="27" y="24" width="13" height="3.5" rx="1.75" fill="#064E3B" />
-        {/* Secondary slate spec/code bars */}
-        <rect x="27" y="31" width="15" height="3.5" rx="1.75" fill="#94A3B8" />
-        <rect x="27" y="38" width="10" height="3.5" rx="1.75" fill="#94A3B8" />
+        {/* 3D Top face */}
+        <polygon points="32,19 39.5,23 32,27 24.5,23" fill="#34D399" />
+        {/* 3D Left face */}
+        <polygon points="24.5,23 32,27 32,35.5 24.5,31.5" fill="#10B981" />
+        {/* 3D Right face */}
+        <polygon points="39.5,23 32,27 32,35.5 39.5,31.5" fill="#047857" />
+        {/* Center core highlight */}
+        <polygon points="32,24 35.5,26 32,28 28.5,26" fill="#F1F5F9" />
       </svg>
     </span>
   );
